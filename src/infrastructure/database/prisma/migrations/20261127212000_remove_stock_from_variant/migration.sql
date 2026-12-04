@@ -1,0 +1,1 @@
+ALTER TABLE "ProductVariant" DROP COLUMN IF EXISTS stock, DROP COLUMN IF EXISTS "minStock";

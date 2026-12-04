@@ -1,0 +1,49 @@
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: vanara_app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    env_file:
+      - .env.local
+    environment:
+      # Dentro de Docker la DB no es "localhost" sino el nombre del servicio "db"
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      # $$ es la forma de escapar $ en docker-compose para que no lo interpole como variable
+      ADMIN_PASSWORD_HASH: "$$2b$$12$$gqLBjupOZZ8uuD.7Pce7Le2h1AgrJbMg9qWdVz.kBw4wFjLAOXnVm"
+      CLOUDINARY_CLOUD_NAME: gvzv7wzf
+      CLOUDINARY_API_KEY: "467634375158526"
+      CLOUDINARY_API_SECRET: NgeXMP8d_SAXCPRP8C6mUSTO_uI
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: vanara_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

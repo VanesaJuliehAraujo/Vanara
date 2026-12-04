@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment variables — NUNCA subir al repositorio
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+
+# Prisma — las migraciones SÍ van al repositorio (migrate deploy las necesita en producción)
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,208 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Producto ────────────────────────────────────────────────────────────────
+// Representa cada producto de la tienda: toalla, almohada o sábana para bebé
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  description String
+  material     String
+  measurements String?
+  category     Category
+  audience     Audience    @default(BEBE)
+  isVisible   Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  variants     ProductVariant[]
+  galleryItems GalleryItem[]
+  orderItems   OrderItem[]
+}
+
+enum Category {
+  TOALLA
+  ALMOHADA
+  SABANA
+}
+
+enum Audience {
+  BEBE
+  ADULTO
+  TODOS
+}
+
+// ─── Variante del producto ────────────────────────────────────────────────────
+// Cada producto puede tener varias tallas y colores, cada una con su precio y stock
+
+model ProductVariant {
+  id        String   @id @default(cuid())
+  productId String
+  size      BabySize
+  color     String
+  price     Int      // precio en pesos colombianos (COP)
+
+  product    Product     @relation(fields: [productId], references: [id])
+  orderItems OrderItem[]
+
+  @@unique([productId, size, color])
+}
+
+enum BabySize {
+  SESGO
+}
+
+// ─── Diseños de bordado ───────────────────────────────────────────────────────
+// Los dibujos disponibles para bordar (HU-05: solo dibujo, combinado)
+
+model EmbroideryDesign {
+  id       String  @id @default(cuid())
+  name     String
+  imageUrl String
+  isActive Boolean @default(true)
+
+  orderItems OrderItem[]
+}
+
+enum EmbroideryType {
+  SOLO_DIBUJO
+  SOLO_NOMBRE
+  COMBINADO
+}
+
+// ─── Pedido ───────────────────────────────────────────────────────────────────
+// Representa una compra completa del cliente
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique // número visible para el cliente (ej: VAN-00123)
+  status      OrderStatus @default(PENDIENTE)
+
+  // Datos del cliente (HU-07: compra sin cuenta)
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  customerIdNumber String
+
+  // Datos de envío (HU-07, HU-08)
+  department      String
+  city            String
+  address         String
+  shippingCost    Int
+  shippingDays    Int
+  trackingCompany String? // se llena cuando pasa a ENVIADO (HU-24)
+  trackingNumber  String? // número de guía (HU-24)
+
+  // Totales
+  subtotal       Int
+  discountAmount Int     @default(0) // descuento aplicado (10% primera compra, cupón, etc.)
+  total          Int
+
+  // Pago
+  wompiTransactionId String?   // ID de la transacción en Wompi (llega por webhook)
+  wompiReference     String    @unique @default(cuid()) // referencia que enviamos a Wompi
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items OrderItem[]
+}
+
+enum OrderStatus {
+  PENDIENTE      // orden creada, esperando confirmación de pago
+  PAGADO         // pago confirmado por Wompi
+  EN_PRODUCCION  // en taller, bordando
+  ENVIADO        // despachado con guía
+  ENTREGADO      // recibido por el cliente
+  CANCELADO      // cancelado (pago rechazado o cancelación manual)
+}
+
+// ─── Ítem del pedido ──────────────────────────────────────────────────────────
+// Cada producto dentro de un pedido, con su personalización de bordado
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  variantId String
+  quantity  Int
+  unitPrice Int
+
+  // Bordado personalizado (HU-05)
+  embroideryType  EmbroideryType
+  embroideryText  String? // nombre del bebé (solo nombre / combinado)
+  embroideryColor String? // color del hilo
+  designId        String? // diseño elegido (solo dibujo / combinado)
+
+  order   Order            @relation(fields: [orderId], references: [id])
+  product Product          @relation(fields: [productId], references: [id])
+  variant ProductVariant   @relation(fields: [variantId], references: [id])
+  design  EmbroideryDesign? @relation(fields: [designId], references: [id])
+}
+
+// ─── Tarifas de envío ─────────────────────────────────────────────────────────
+// Tabla de ciudades con costo y días de envío (HU-08, HU-22)
+
+model ShippingRate {
+  id           String @id @default(cuid())
+  department   String
+  city         String
+  cost         Int    // costo en COP
+  deliveryDays Int
+
+  @@unique([department, city])
+}
+
+// ─── Galería de trabajos ──────────────────────────────────────────────────────
+// Fotos de productos terminados (HU-16, HU-28)
+
+model GalleryItem {
+  id             String         @id @default(cuid())
+  productId      String?
+  imageUrl       String
+  imagePublicId  String         // ID en Cloudinary, necesario para borrar la imagen
+  embroideryType EmbroideryType
+  isVisible      Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+
+  product Product? @relation(fields: [productId], references: [id])
+}
+
+// ─── Cupones ──────────────────────────────────────────────────────────────────
+// Cupones de descuento manuales (HU-26)
+
+model Coupon {
+  id          String     @id @default(cuid())
+  code        String     @unique
+  type        CouponType
+  value       Int        // si es PERCENTAGE: 10 = 10%. Si es FIXED: 50000 = $50.000 COP
+  minPurchase Int?       // compra mínima para aplicar el cupón
+  maxUses     Int?       // null = usos ilimitados
+  usedCount   Int        @default(0)
+  expiresAt   DateTime?
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+}
+
+enum CouponType {
+  PERCENTAGE
+  FIXED
+}
+
+// ─── Configuración general ────────────────────────────────────────────────────
+// Valores configurables desde el panel sin tocar código (HU-22)
+// Ejemplos: días_preparacion, max_caracteres_bordado, descuento_primera_compra
+
+model AppConfig {
+  key       String @id  // ej: "preparation_days"
+  value     String      // ej: "12"
+  updatedAt DateTime @updatedAt
+}

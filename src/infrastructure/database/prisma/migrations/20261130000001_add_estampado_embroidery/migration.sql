@@ -1,0 +1,1 @@
+ALTER TYPE "EmbroideryType" ADD VALUE 'ESTAMPADO';

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec:*)",
+      "Bash(docker commit:*)",
+      "Bash(xargs grep:*)",
+      "Bash(for f:*)",
+      "Bash(do)",
+      "Bash(sed -i -e 's/#3d2b1f/#4a3570/g' -e 's/#8a6a52/#7c6aad/g' -e 's/#f0e8df/#f0ecf8/g' -e 's/#faf7f4/#faf8fd/g' -e 's/#e8ddd5/#ddd5f0/g' -e 's/#c9a882/#b89fd4/g' -e 's/#5a3f30/#5a4080/g' -e 's/#f5ede4/#f2eefb/g' -e 's/#c9b8ae/#b8aad0/g' \"$f\")",
+      "Bash(done)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl:*)",
+      "Bash(find /c/Vanara -maxdepth 2 -name postcss.config* -o -name tailwind.config*)",
+      "Bash(docker compose:*)"
+    ]
+  }
+}

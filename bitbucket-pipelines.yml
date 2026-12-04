@@ -1,0 +1,74 @@
+image: node:20-alpine
+
+definitions:
+  caches:
+    npm: ~/.npm
+
+pipelines:
+
+  # ── Pull Requests: solo verificación de tipos ────────────────────────────────
+  pull-requests:
+    '**':
+      - step:
+          name: Type Check
+          caches: [npm]
+          script:
+            - npm ci
+            - npx prisma generate
+            - npx tsc --noEmit
+
+  # ── Rama main: verificar → construir imagen → desplegar ──────────────────────
+  branches:
+    main:
+      # 1. Verificar tipos
+      - step:
+          name: Type Check
+          caches: [npm]
+          script:
+            - npm ci
+            - npx prisma generate
+            - npx tsc --noEmit
+
+      # 2. Construir y subir imagen Docker a Docker Hub
+      - step:
+          name: Build & Push Docker Image
+          services: [docker]
+          script:
+            - docker login -u "$DOCKERHUB_USERNAME" -p "$DOCKERHUB_PASSWORD"
+            - |
+              docker build \
+                --build-arg NEXT_PUBLIC_APP_URL="$NEXT_PUBLIC_APP_URL" \
+                -t "$DOCKERHUB_USERNAME/vanara:$BITBUCKET_COMMIT" \
+                -t "$DOCKERHUB_USERNAME/vanara:latest" \
+                .
+            - docker push "$DOCKERHUB_USERNAME/vanara:$BITBUCKET_COMMIT"
+            - docker push "$DOCKERHUB_USERNAME/vanara:latest"
+
+      # 3. Desplegar en la VPS via SSH
+      - step:
+          name: Deploy to VPS
+          script:
+            # Instalar cliente SSH (la imagen Alpine no lo trae)
+            - apk add --no-cache openssh-client
+            # Cargar la clave privada desde la variable de entorno de Bitbucket
+            - mkdir -p ~/.ssh
+            - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+            - chmod 600 ~/.ssh/id_rsa
+            - ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+            # Ejecutar el script de despliegue en la VPS
+            - |
+              ssh "$VPS_USER@$VPS_HOST" "
+                set -e
+                cd /opt/vanara
+
+                echo '>>> Pulling new image...'
+                docker pull $DOCKERHUB_USERNAME/vanara:latest
+
+                echo '>>> Restarting app (migrations run on container startup)...'
+                docker compose -f docker-compose.prod.yml up -d --no-deps --force-recreate app
+
+                echo '>>> Cleaning old images...'
+                docker image prune -f
+
+                echo '>>> Deploy complete.'
+              "
