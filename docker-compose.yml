@@ -18,7 +18,7 @@ services:
       # Dentro de Docker la DB no es "localhost" sino el nombre del servicio "db"
       DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
       # $$ es la forma de escapar $ en docker-compose para que no lo interpole como variable
-      ADMIN_PASSWORD_HASH: "$$2b$$12$$gqLBjupOZZ8uuD.7Pce7Le2h1AgrJbMg9qWdVz.kBw4wFjLAOXnVm"
+      ADMIN_PASSWORD_HASH: "$$2b$$12$$.gNUbbx9Lws/IKfxFjoRlupox7XrNsQsFtysf5RhtsXWvqBTEI2ki"
       CLOUDINARY_CLOUD_NAME: gvzv7wzf
       CLOUDINARY_API_KEY: "467634375158526"
       CLOUDINARY_API_SECRET: NgeXMP8d_SAXCPRP8C6mUSTO_uI

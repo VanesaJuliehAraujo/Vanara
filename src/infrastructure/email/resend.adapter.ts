@@ -26,6 +26,7 @@ export class ResendAdapter implements IEmailService {
 
   // ── Correo 1: Confirmación de compra (HU-10) ────────────────────────────────
   async sendOrderConfirmation(data: OrderConfirmationEmail): Promise<void> {
+    if (!process.env.RESEND_API_KEY) { console.warn('RESEND_API_KEY no configurada, email omitido'); return }
     const itemsHtml = data.items.map((item) => `
       <tr>
         <td style="padding:8px 0; border-bottom:1px solid #f0ecf8;">
@@ -144,6 +145,7 @@ export class ResendAdapter implements IEmailService {
 
   // ── Correo 2: Notificación de envío (HU-11) ─────────────────────────────────
   async sendShippingNotification(data: ShippingNotificationEmail): Promise<void> {
+    if (!process.env.RESEND_API_KEY) { console.warn('RESEND_API_KEY no configurada, email omitido'); return }
     const html = `
       <!DOCTYPE html>
       <html lang="es">

@@ -7,6 +7,7 @@ import { OrderStatus } from '@prisma/client'
 const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus>> = {
   PAGADO:        'EN_PRODUCCION',
   EN_PRODUCCION: 'ENVIADO',
+  ENVIADO:       'ENTREGADO',
 }
 
 const STATUS_LABELS: Record<OrderStatus, string> = {
@@ -16,6 +17,16 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   ENVIADO:       'Enviado',
   ENTREGADO:     'Entregado',
   CANCELADO:     'Cancelado',
+}
+
+const STATUS_STEPS: OrderStatus[] = ['PENDIENTE', 'PAGADO', 'EN_PRODUCCION', 'ENVIADO', 'ENTREGADO']
+
+const STEP_ICONS: Record<string, string> = {
+  PENDIENTE:     '🕐',
+  PAGADO:        '💳',
+  EN_PRODUCCION: '🧵',
+  ENVIADO:       '📦',
+  ENTREGADO:     '✅',
 }
 
 type Props = {
@@ -96,14 +107,56 @@ export function OrderActions({ pedido }: Props) {
     }
   }
 
-  const isFinal = pedido.status === 'ENTREGADO' || pedido.status === 'CANCELADO'
+  const isFinal     = pedido.status === 'ENTREGADO' || pedido.status === 'CANCELADO'
+  const isCancelled = pedido.status === 'CANCELADO'
+  const currentStep = STATUS_STEPS.indexOf(pedido.status)
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 space-y-4">
-      <h3 className="font-semibold text-[#4a3570]">
-        Estado actual:&nbsp;
-        <span className="text-[#b89fd4]">{STATUS_LABELS[pedido.status]}</span>
-      </h3>
+    <div className="bg-white rounded-xl shadow-sm p-6 space-y-5">
+
+      {/* Línea de tiempo */}
+      {!isCancelled ? (
+        <div>
+          <p className="text-xs font-semibold text-[#b89fd4] uppercase tracking-wider mb-4">Estado del pedido</p>
+          <div className="relative flex justify-between">
+            {/* Track fondo */}
+            <div className="absolute top-5 left-5 right-5 h-0.5 bg-[#e8e0f4]" />
+            {/* Track progreso */}
+            <div
+              className="absolute top-5 left-5 h-0.5 bg-[#4a3570] transition-all duration-500"
+              style={{ right: `calc(${100 - (currentStep / (STATUS_STEPS.length - 1)) * 100}% + 1.25rem)` }}
+            />
+            {STATUS_STEPS.map((step, i) => {
+              const done   = i <= currentStep
+              const active = i === currentStep
+              return (
+                <div key={step} className="relative z-10 flex flex-col items-center gap-1.5 flex-1">
+                  <div className={`w-10 h-10 rounded-full border-2 flex items-center justify-center text-base transition-all ${
+                    done ? 'bg-[#4a3570] border-[#4a3570]' : 'bg-white border-[#ddd5f0]'
+                  } ${active ? 'ring-2 ring-[#b89fd4] ring-offset-2 shadow-md' : ''}`}>
+                    <span className={done ? 'grayscale-0' : 'grayscale opacity-30'}>
+                      {STEP_ICONS[step]}
+                    </span>
+                  </div>
+                  <p className={`text-center text-[10px] font-medium leading-tight ${
+                    active ? 'text-[#4a3570] font-bold' : done ? 'text-[#7c6aad]' : 'text-[#c4b0e0]'
+                  }`}>
+                    {STATUS_LABELS[step]}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      ) : (
+        <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+          <span className="text-xl">🚫</span>
+          <div>
+            <p className="text-sm font-semibold text-red-700">Pedido cancelado</p>
+            <p className="text-xs text-red-500">Este pedido ya no puede modificarse.</p>
+          </div>
+        </div>
+      )}
 
       {error && (
         <p className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-lg">{error}</p>

@@ -97,8 +97,11 @@ export default function CheckoutPage() {
 
       const orderId = orderData.data.orderId
 
-      // 2. Obtener URL de Wompi
-      const checkoutRes = await fetch('/api/pagos/checkout', {
+      // 2. Obtener URL de pago (simulador en dev, Wompi en producción)
+      const payEndpoint = process.env.NODE_ENV === 'production'
+        ? '/api/pagos/checkout'
+        : '/api/pagos/simular'
+      const checkoutRes = await fetch(payEndpoint, {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ orderId }),
@@ -269,7 +272,7 @@ export default function CheckoutPage() {
                 </svg>
                 Procesando...
               </span>
-            ) : 'Ir a pagar con Wompi →'}
+            ) : process.env.NODE_ENV === 'production' ? 'Ir a pagar con Wompi →' : 'Simular pago (dev) →'}
           </button>
 
           <div className="flex items-center justify-center gap-4 text-xs text-[#b89fd4]">

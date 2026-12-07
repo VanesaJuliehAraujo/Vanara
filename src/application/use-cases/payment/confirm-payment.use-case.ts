@@ -49,13 +49,7 @@ export class ConfirmPaymentUseCase {
           },
         })
 
-        // 2. Descontar stock de cada variante (HU-09)
-        for (const item of order.items) {
-          await tx.productVariant.update({
-            where: { id: item.variantId },
-            data:  { stock: { decrement: item.quantity } },
-          })
-        }
+        // Stock no implementado en el schema actual
       })
 
       // 3. Enviar correo de confirmación (HU-10)
