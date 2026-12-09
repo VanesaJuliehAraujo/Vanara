@@ -33,6 +33,7 @@ const BORDER_COLORS: { name: string; hex: string }[] = [
   { name: 'Azul cielo',  hex: '#90c4e4' },
   { name: 'Verde menta', hex: '#98d4b4' },
   { name: 'Lila',        hex: '#b89fd4' },
+  { name: 'Melocotón',   hex: '#f7c5a0' },
   { name: 'Estampado',   hex: '#e8d5c4' },
 ]
 
