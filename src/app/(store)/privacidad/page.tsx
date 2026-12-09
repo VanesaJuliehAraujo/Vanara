@@ -77,7 +77,7 @@ export default function PrivacidadPage() {
             <li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC).</li>
           </ul>
           <p className="mt-2">
-            Para ejercer cualquiera de estos derechos, escribinos a <a href="mailto:vanaracol@gmail.com" className="text-[#4a3570] underline">vanaracol@gmail.com</a>.
+            Para ejercer cualquiera de estos derechos, escríbenos a <a href="mailto:vanaracol@gmail.com" className="text-[#4a3570] underline">vanaracol@gmail.com</a>.
           </p>
         </section>
 
