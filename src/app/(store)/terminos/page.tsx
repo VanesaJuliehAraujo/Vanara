@@ -12,7 +12,7 @@ export default function TerminosPage() {
             Vanara es una marca colombiana especializada en bordados, con sede en Palermo, Huila, y presencia en todo el territorio nacional a través de sus canales de venta en línea. Al realizar una compra en nuestro sitio web, aceptas los presentes términos y condiciones en su totalidad.
           </p>
           <p className="mt-2">
-            Para cualquier consulta podés contactarnos a través de:
+            Para cualquier consulta puedes contactarnos a través de:
           </p>
           <ul className="mt-2 ml-4 space-y-1 list-disc text-[#7c6aad]">
             <li>Correo: <a href="mailto:vanaracol@gmail.com" className="text-[#4a3570] underline">vanaracol@gmail.com</a></li>
