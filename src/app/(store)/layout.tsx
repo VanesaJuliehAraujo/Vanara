@@ -53,7 +53,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
           <div>
             <p className="font-bold text-white text-lg mb-2 tracking-tight">Vanara</p>
             <p className="text-xs leading-relaxed text-[#c4b0e0]">
-              Textiles bordados para toda la familia, hechos con amor en Colombia.
+              Textiles bordados para toda la familia, hechos a mano en Colombia.
             </p>
           </div>
           <div>
@@ -71,7 +71,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
         <div className="border-t border-[#5a4080] text-center py-4 text-xs text-[#9070b8]">
-          © {new Date().getFullYear()} Vanara · Hecho con amor en Colombia 🇨🇴
+          © {new Date().getFullYear()} Vanara · Hecho a mano en Colombia 🇨🇴
         </div>
       </footer>
     </div>

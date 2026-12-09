@@ -9,7 +9,7 @@ export default function TerminosPage() {
         <section>
           <h2 className="text-lg font-semibold text-[#4a3570] mb-3">1. Información general</h2>
           <p>
-            Vanara es una tienda de textiles bordados para bebé que opera en toda Colombia. Al realizar una compra en nuestro sitio web, aceptás los presentes términos y condiciones en su totalidad.
+            Vanara es una marca colombiana especializada en bordados, con sede en Palermo, Huila, y presencia en todo el territorio nacional a través de sus canales de venta en línea. Al realizar una compra en nuestro sitio web, aceptás los presentes términos y condiciones en su totalidad.
           </p>
           <p className="mt-2">
             Para cualquier consulta podés contactarnos a través de:

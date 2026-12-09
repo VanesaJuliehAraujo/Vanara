@@ -9,7 +9,7 @@ export default function PrivacidadPage() {
         <section>
           <h2 className="text-lg font-semibold text-[#4a3570] mb-3">1. Responsable del tratamiento</h2>
           <p>
-            Vanara, con operación en todo el territorio colombiano, es responsable del tratamiento de los datos personales recolectados a través de este sitio web, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013.
+            Vanara, marca colombiana especializada en bordados con sede en Palermo, Huila, es responsable del tratamiento de los datos personales recolectados a través de este sitio web, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013.
           </p>
           <p className="mt-2">
             Contacto del responsable:
