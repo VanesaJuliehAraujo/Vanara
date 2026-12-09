@@ -76,7 +76,7 @@ export default async function PedidosPage({
           No hay pedidos{statusFilter ? ` en estado "${STATUS_LABELS[statusFilter]}"` : ''}.
         </div>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-[#faf8fd] border-b border-[#ddd5f0]">
               <tr>

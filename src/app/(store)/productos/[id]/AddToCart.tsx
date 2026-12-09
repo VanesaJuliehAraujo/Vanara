@@ -26,7 +26,6 @@ const EMBROIDERY_LABELS: Record<EmbroideryType, string> = {
   SOLO_NOMBRE: 'Solo nombre',
   COMBINADO:   'Dibujo + nombre',
 }
-
 const BORDER_COLORS: { name: string; hex: string }[] = [
   { name: 'Crema',       hex: '#f5e6c8' },
   { name: 'Rosado',      hex: '#f4a0b5' },
@@ -53,6 +52,7 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
   const [embroideryType,    setEmbroideryType]    = useState<EmbroideryType>('SOLO_NOMBRE')
   const [personalizacion,   setPersonalizacion]   = useState('')
   const [borderColor,       setBorderColor]       = useState('Crema')
+  const [customColor,       setCustomColor]       = useState('')
   const [sabanaColor,       setSabanaColor]       = useState('')
   const [added,             setAdded]             = useState(false)
 
@@ -85,12 +85,11 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
       price:           displayPrice ?? selectedVariant.price,
       embroideryType,
       embroideryText:  embroideryType !== 'SOLO_DIBUJO' ? personalizacion || undefined : undefined,
-      embroideryColor: borderColor,
+      embroideryColor: borderColor === 'Otro' ? customColor : borderColor,
       sabanaColor:     category === 'SABANA' ? sabanaColor || undefined : undefined,
     })
 
     setAdded(true)
-    setTimeout(() => setAdded(false), 2500)
   }
 
   return (
@@ -186,7 +185,7 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
       <div>
         <div className="flex items-center justify-between mb-2">
           <p className="text-sm font-semibold text-[#4a3570]">Color del borde</p>
-          <p className="text-xs text-[#b89fd4]">{borderColor}</p>
+          <p className="text-xs text-[#b89fd4]">{borderColor === 'Otro' ? customColor || 'Otro' : borderColor}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {BORDER_COLORS.map(({ name, hex }) => (
@@ -202,7 +201,28 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
               style={{ backgroundColor: hex }}
             />
           ))}
+          {/* Opción Otro */}
+          <button
+            title="Otro color"
+            onClick={() => setBorderColor('Otro')}
+            className={`w-8 h-8 rounded-full border-2 transition-all text-[10px] font-bold ${
+              borderColor === 'Otro'
+                ? 'border-[#4a3570] scale-110 shadow-md bg-[#f4f1fb] text-[#4a3570]'
+                : 'border-[#e8e0f4] text-[#b89fd4] hover:border-[#b89fd4] bg-white'
+            }`}
+          >
+            +
+          </button>
         </div>
+        {borderColor === 'Otro' && (
+          <input
+            type="text"
+            value={customColor}
+            onChange={(e) => setCustomColor(e.target.value)}
+            placeholder="Escribe el color que deseas…"
+            className="mt-2 w-full border-2 border-[#e8e0f4] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#b89fd4] transition-colors"
+          />
+        )}
       </div>
 
       {/* ── Precio + botón ── */}

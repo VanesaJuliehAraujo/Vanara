@@ -317,11 +317,11 @@ export default function CheckoutPage() {
                     <div className="flex-1 min-w-0">
                       <p className="text-[#4a3570] font-medium leading-tight">{item.productName}</p>
                       <p className="text-xs text-[#b89fd4] mt-0.5">
-                        {item.variantSize} · {item.variantColor}
-                      </p>
-                      <p className="text-xs text-[#b89fd4]">
                         {item.embroideryType.replace(/_/g, ' ').toLowerCase()}
                         {item.embroideryText && ` · "${item.embroideryText}"`}
+                      </p>
+                      <p className="text-xs text-[#b89fd4]">
+                        {item.embroideryColor && `Hilo: ${item.embroideryColor}`}
                         {item.sabanaColor && ` · Sábana: ${item.sabanaColor}`}
                       </p>
                     </div>
