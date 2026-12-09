@@ -128,19 +128,9 @@ export class PrismaOrderRepository implements IOrderRepository {
     const order = await this.findById(id)
     if (!order) throw new Error(`Pedido ${id} no encontrado`)
 
-    return prisma.$transaction(async (tx) => {
-      // Devolver stock por cada ítem
-      for (const item of order.items) {
-        await tx.productVariant.update({
-          where: { id: item.variantId },
-          data: { stock: { increment: item.quantity } },
-        })
-      }
-
-      return tx.order.update({
-        where: { id },
-        data: { status: OrderStatus.CANCELADO },
-      })
+    return prisma.order.update({
+      where: { id },
+      data: { status: OrderStatus.CANCELADO },
     })
   }
 

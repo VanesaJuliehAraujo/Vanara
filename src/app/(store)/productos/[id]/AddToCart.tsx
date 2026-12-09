@@ -53,6 +53,7 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
   const [personalizacion,   setPersonalizacion]   = useState('')
   const [borderColor,       setBorderColor]       = useState('Crema')
   const [sabanaColor,       setSabanaColor]       = useState('')
+  const [added,             setAdded]             = useState(false)
 
   const COMBINADO_SURCHARGE = 10000
 
@@ -87,7 +88,8 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
       sabanaColor:     category === 'SABANA' ? sabanaColor || undefined : undefined,
     })
 
-    router.push('/checkout')
+    setAdded(true)
+    setTimeout(() => setAdded(false), 2500)
   }
 
   return (
@@ -214,10 +216,23 @@ export function AddToCart({ productId, productName, variants, preparationDays, c
         <button
           onClick={handleAddToCart}
           disabled={!selectedVariant}
-          className="w-full bg-[#4a3570] text-[#f2eefb] py-4 rounded-2xl font-semibold text-sm hover:bg-[#5a4080] active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm hover:shadow-md"
+          className={`w-full py-4 rounded-2xl font-semibold text-sm active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm hover:shadow-md ${
+            added
+              ? 'bg-emerald-600 text-white'
+              : 'bg-[#4a3570] text-[#f2eefb] hover:bg-[#5a4080]'
+          }`}
         >
-          Agregar al carrito →
+          {added ? '¡Agregado al carrito! ✓' : 'Agregar al carrito →'}
         </button>
+
+        {added && (
+          <button
+            onClick={() => router.push('/checkout')}
+            className="w-full mt-2 border-2 border-[#4a3570] text-[#4a3570] py-3 rounded-2xl font-semibold text-sm hover:bg-[#4a3570] hover:text-white transition-all"
+          >
+            Ir al checkout →
+          </button>
+        )}
 
         <p className="text-xs text-center text-[#b89fd4] mt-3">
           {preparationDays} días de producción + envío a tu ciudad
