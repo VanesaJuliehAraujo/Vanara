@@ -5,6 +5,7 @@ import { useRouter }  from 'next/navigation'
 import { OrderStatus } from '@prisma/client'
 
 const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus>> = {
+  PENDIENTE:     'PAGADO',
   PAGADO:        'EN_PRODUCCION',
   EN_PRODUCCION: 'ENVIADO',
   ENVIADO:       'ENTREGADO',
@@ -176,15 +177,13 @@ export function OrderActions({ pedido }: Props) {
           )}
 
           {/* Cancelar */}
-          {pedido.status !== 'PENDIENTE' && (
-            <button
-              onClick={cancelOrder}
-              disabled={loading}
-              className="border border-red-300 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-50 transition-colors disabled:opacity-50"
-            >
-              Cancelar pedido
-            </button>
-          )}
+          <button
+            onClick={cancelOrder}
+            disabled={loading}
+            className="border border-red-300 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-50 transition-colors disabled:opacity-50"
+          >
+            Cancelar pedido
+          </button>
         </div>
       )}
 
