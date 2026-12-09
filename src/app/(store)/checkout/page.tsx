@@ -18,12 +18,13 @@ export default function CheckoutPage() {
   const updateQty  = useCartStore((s) => s.updateQty)
   const removeItem = useCartStore((s) => s.removeItem)
 
-  const [rates,       setRates]       = useState<ShippingRate[]>([])
-  const [departments, setDepartments] = useState<string[]>([])
-  const [cities,      setCities]      = useState<string[]>([])
-  const [shipping,    setShipping]    = useState<ShippingRate | null>(null)
-  const [loading,     setLoading]     = useState(false)
-  const [error,       setError]       = useState('')
+  const [rates,          setRates]          = useState<ShippingRate[]>([])
+  const [departments,    setDepartments]    = useState<string[]>([])
+  const [cities,         setCities]         = useState<string[]>([])
+  const [shipping,       setShipping]       = useState<ShippingRate | null>(null)
+  const [loading,        setLoading]        = useState(false)
+  const [error,          setError]          = useState('')
+  const [freeThreshold,  setFreeThreshold]  = useState(Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 150000))
 
   // Formulario
   const [form, setForm] = useState({
@@ -31,9 +32,9 @@ export default function CheckoutPage() {
     customerIdNumber: '', department: '', city: '', address: '',
   })
 
-  const FREE_THRESHOLD = Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 150000)
+  const FREE_THRESHOLD = freeThreshold
 
-  // Cargar tarifas de envío al montar
+  // Cargar tarifas de envío y config al montar
   useEffect(() => {
     fetch('/api/envios')
       .then((r) => r.json())
@@ -41,6 +42,14 @@ export default function CheckoutPage() {
         const ratesData: ShippingRate[] = d.data ?? []
         setRates(ratesData)
         setDepartments([...new Set(ratesData.map((r) => r.department))].sort())
+      })
+
+    fetch('/api/config')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.data?.free_shipping_threshold) {
+          setFreeThreshold(Number(d.data.free_shipping_threshold))
+        }
       })
   }, [])
 
@@ -168,7 +177,7 @@ export default function CheckoutPage() {
                 { id: 'customerName',     label: 'Nombre completo',  type: 'text',  placeholder: 'María García' },
                 { id: 'customerIdNumber', label: 'Cédula',           type: 'text',  placeholder: '1234567890' },
                 { id: 'customerEmail',    label: 'Correo electrónico', type: 'email', placeholder: 'tu@correo.com' },
-                { id: 'customerPhone',    label: 'Celular',          type: 'tel',   placeholder: '300 000 0000' },
+                { id: 'customerPhone',    label: 'Celular',          type: 'tel',   placeholder: '3000000000' },
               ].map((field) => (
                 <div key={field.id}>
                   <label className={labelClass}>{field.label}</label>
@@ -177,7 +186,12 @@ export default function CheckoutPage() {
                     required
                     placeholder={field.placeholder}
                     value={(form as Record<string, string>)[field.id]}
-                    onChange={(e) => setForm((f) => ({ ...f, [field.id]: e.target.value }))}
+                    onChange={(e) => {
+                      const val = field.id === 'customerPhone'
+                        ? e.target.value.replace(/\D/g, '').slice(0, 10)
+                        : e.target.value
+                      setForm((f) => ({ ...f, [field.id]: val }))
+                    }}
                     className={inputClass}
                   />
                 </div>
