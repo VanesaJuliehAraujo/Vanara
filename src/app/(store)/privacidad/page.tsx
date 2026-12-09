@@ -68,7 +68,7 @@ export default function PrivacidadPage() {
         <section>
           <h2 className="text-lg font-semibold text-[#4a3570] mb-3">6. Derechos del titular</h2>
           <p>
-            De acuerdo con la Ley 1581 de 2012, tenés derecho a:
+            De acuerdo con la Ley 1581 de 2012, tienes derecho a:
           </p>
           <ul className="mt-2 ml-4 space-y-1 list-disc text-[#7c6aad]">
             <li>Conocer, actualizar y rectificar tus datos personales.</li>
