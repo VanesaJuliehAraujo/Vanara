@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent, useEffect } from 'react'
+import { Suspense, useState, FormEvent, useEffect } from 'react'
 import { useSearchParams }                 from 'next/navigation'
 
 type OrderStatus = 'PENDIENTE' | 'PAGADO' | 'EN_PRODUCCION' | 'ENVIADO' | 'ENTREGADO' | 'CANCELADO'
@@ -47,7 +47,7 @@ function formatCOP(n: number) {
   return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n)
 }
 
-export default function SeguimientoPage() {
+function SeguimientoContent() {
   const searchParams = useSearchParams()
 
   const [form, setForm] = useState({
@@ -279,5 +279,13 @@ export default function SeguimientoPage() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function SeguimientoPage() {
+  return (
+    <Suspense fallback={null}>
+      <SeguimientoContent />
+    </Suspense>
   )
 }

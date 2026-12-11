@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams }     from 'next/navigation'
 import Link                    from 'next/link'
 
@@ -18,7 +18,7 @@ function formatCOP(n: number) {
   return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n)
 }
 
-export default function ResultadoPage() {
+function ResultadoContent() {
   const searchParams = useSearchParams()
   const orderId      = searchParams.get('orderId')
 
@@ -153,5 +153,13 @@ export default function ResultadoPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ResultadoPage() {
+  return (
+    <Suspense fallback={null}>
+      <ResultadoContent />
+    </Suspense>
   )
 }
