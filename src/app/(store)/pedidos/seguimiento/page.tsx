@@ -2,6 +2,7 @@
 
 import { useState, FormEvent, useEffect } from 'react'
 import { useSearchParams }                 from 'next/navigation'
+import Link                                from 'next/link'
 
 type OrderStatus = 'PENDIENTE' | 'PAGADO' | 'EN_PRODUCCION' | 'ENVIADO' | 'ENTREGADO' | 'CANCELADO'
 
@@ -275,6 +276,17 @@ export default function SeguimientoPage() {
               <span className="font-semibold text-[#4a3570]">Total pagado</span>
               <span className="font-bold text-[#4a3570] text-lg">{formatCOP(order.total)}</span>
             </div>
+
+            {/* Volver al home */}
+            <Link
+              href="/"
+              className="flex items-center justify-center gap-2 w-full bg-[#4a3570] text-white py-3 rounded-xl text-sm font-semibold hover:bg-[#5a4080] transition-colors"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              Volver a la tienda
+            </Link>
           </div>
         </div>
       )}

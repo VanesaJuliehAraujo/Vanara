@@ -88,11 +88,6 @@ export class ResendAdapter implements IEmailService {
                         <td style="padding:4px 0; color:#666;">Subtotal</td>
                         <td style="padding:4px 0; text-align:right;">${formatCOP(data.subtotal)}</td>
                       </tr>
-                      ${data.discountAmount > 0 ? `
-                      <tr>
-                        <td style="padding:4px 0; color:#27ae60;">${data.discountReason}</td>
-                        <td style="padding:4px 0; text-align:right; color:#27ae60;">-${formatCOP(data.discountAmount)}</td>
-                      </tr>` : ''}
                       <tr>
                         <td style="padding:4px 0; color:#666;">Envío a ${data.city}</td>
                         <td style="padding:4px 0; text-align:right;">

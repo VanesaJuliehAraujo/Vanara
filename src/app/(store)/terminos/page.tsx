@@ -12,6 +12,9 @@ export default function TerminosPage() {
             Vanara es una marca colombiana especializada en bordados, con sede en Palermo, Huila, y presencia en todo el territorio nacional a través de sus canales de venta en línea. Al realizar una compra en nuestro sitio web, aceptas los presentes términos y condiciones en su totalidad.
           </p>
           <p className="mt-2">
+            <strong>Representante:</strong> Vanesa Araujo
+          </p>
+          <p className="mt-2">
             Para cualquier consulta puedes contactarnos a través de:
           </p>
           <ul className="mt-2 ml-4 space-y-1 list-disc text-[#7c6aad]">
@@ -34,7 +37,7 @@ export default function TerminosPage() {
         <section>
           <h2 className="text-lg font-semibold text-[#4a3570] mb-3">3. Precios y pagos</h2>
           <p>
-            Todos los precios están expresados en pesos colombianos (COP) e incluyen IVA cuando aplica. Los pagos se procesan de forma segura a través de Wompi, plataforma certificada en Colombia que acepta tarjetas de crédito/débito, PSE y Nequi.
+            Todos los precios están expresados en pesos colombianos (COP) e incluyen IVA cuando aplica. Los pagos se procesan de forma segura a través de Wompi (tarjetas de crédito/débito, PSE y Nequi) o mediante transferencia por Llave Nu (Bre-B), aceptada desde cualquier entidad financiera colombiana.
           </p>
           <p className="mt-2">
             Vanara no almacena información de tarjetas de crédito ni datos bancarios de sus clientes.
@@ -69,21 +72,14 @@ export default function TerminosPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-[#4a3570] mb-3">6. Descuentos</h2>
-          <p>
-            Ofrecemos un descuento del 10% en la primera compra de cada cliente. Este descuento se aplica automáticamente y no es acumulable con otras promociones.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-lg font-semibold text-[#4a3570] mb-3">7. Propiedad intelectual</h2>
+          <h2 className="text-lg font-semibold text-[#4a3570] mb-3">6. Propiedad intelectual</h2>
           <p>
             Todos los diseños, fotografías, textos y contenidos publicados en este sitio son propiedad de Vanara. Queda prohibida su reproducción total o parcial sin autorización expresa.
           </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-[#4a3570] mb-3">8. Modificaciones</h2>
+          <h2 className="text-lg font-semibold text-[#4a3570] mb-3">7. Modificaciones</h2>
           <p>
             Vanara se reserva el derecho de actualizar estos términos en cualquier momento. Los cambios entran en vigor desde su publicación en este sitio.
           </p>

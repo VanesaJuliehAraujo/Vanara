@@ -128,7 +128,8 @@ export function ProductForm({ initial }: Props) {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error ?? 'Error al agregar variante')
 
-      setForm((f) => ({ ...f, variants: [...f.variants, data.data.variant] }))
+      const v = data.data.variant
+      setForm((f) => ({ ...f, variants: [...f.variants, { ...v, price: Number(v.price) }] }))
       setNewVariant({ size: 'SESGO', color: '', price: '' })
     } catch (e: unknown) {
       setVariantError(e instanceof Error ? e.message : 'Error desconocido')

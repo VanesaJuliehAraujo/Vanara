@@ -32,14 +32,12 @@ export type CreateOrderInput = {
 // ─── Output ───────────────────────────────────────────────────────────────────
 
 export type CreateOrderOutput = {
-  orderId:         string
-  orderNumber:     string
-  subtotal:        number
-  discountAmount:  number
-  discountReason:  string | null  // ej: "10% descuento primera compra"
-  shippingCost:    number
-  total:           number
-  estimatedDays:   number
+  orderId:       string
+  orderNumber:   string
+  subtotal:      number
+  shippingCost:  number
+  total:         number
+  estimatedDays: number
 }
 
 // ─── Caso de uso ──────────────────────────────────────────────────────────────
@@ -100,24 +98,10 @@ export class CreateOrderUseCase {
     const freeShippingThreshold = Number(process.env.FREE_SHIPPING_THRESHOLD ?? 150000)
     const shippingCost = subtotal >= freeShippingThreshold ? 0 : shippingRate.cost
 
-    // ── 3. Aplicar descuento de primera compra (HU-09, HU-26) ────────────────
+    // ── 3. Calcular total final ───────────────────────────────────────────────
 
-    let discountAmount = 0
-    let discountReason: string | null = null
-
-    const isFirstPurchase = !(await this.orderRepository.hasCustomerPurchasedBefore(
-      input.customerEmail,
-    ))
-
-    if (isFirstPurchase) {
-      const discountPct = Number(process.env.FIRST_PURCHASE_DISCOUNT_PERCENTAGE ?? 10)
-      discountAmount = Math.round(subtotal * (discountPct / 100))
-      discountReason = `${discountPct}% descuento primera compra`
-    }
-
-    // ── 4. Calcular total final ───────────────────────────────────────────────
-
-    const total = subtotal - discountAmount + shippingCost
+    const discountAmount = 0
+    const total = subtotal + shippingCost
 
     // ── 5. Crear el pedido en la base de datos ───────────────────────────────
     // En este punto el pago AÚN NO se ha procesado.
@@ -140,14 +124,12 @@ export class CreateOrderUseCase {
     })
 
     return {
-      orderId:        order.id,
-      orderNumber:    order.orderNumber,
+      orderId:       order.id,
+      orderNumber:   order.orderNumber,
       subtotal,
-      discountAmount,
-      discountReason,
       shippingCost,
       total,
-      estimatedDays:  Number(process.env.EMBROIDERY_PREPARATION_DAYS ?? 12) + shippingRate.deliveryDays,
+      estimatedDays: Number(process.env.EMBROIDERY_PREPARATION_DAYS ?? 12) + shippingRate.deliveryDays,
     }
   }
 }

@@ -38,5 +38,8 @@
   "prisma": {
     "schema": "src/infrastructure/database/prisma/schema.prisma",
     "seed": "tsx src/infrastructure/database/prisma/seed.ts"
+  },
+  "overrides": {
+    "magic-string": "0.30.17"
   }
 }

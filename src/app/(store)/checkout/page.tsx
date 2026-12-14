@@ -25,6 +25,8 @@ export default function CheckoutPage() {
   const [loading,        setLoading]        = useState(false)
   const [error,          setError]          = useState('')
   const [freeThreshold,  setFreeThreshold]  = useState(Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 150000))
+  const [paymentMethod,  setPaymentMethod]  = useState<'WOMPI' | 'NU'>('WOMPI')
+  const [llaveCopied,    setLlaveCopied]    = useState(false)
 
   // Formulario
   const [form, setForm] = useState({
@@ -106,7 +108,15 @@ export default function CheckoutPage() {
 
       const orderId = orderData.data.orderId
 
-      // 2. Obtener URL de pago (simulador en dev, Wompi en producción)
+      clearCart()
+
+      // 2a. Pago con Nu QR → ir a resultado para que el cliente vea la confirmación
+      if (paymentMethod === 'NU') {
+        router.push(`/pedidos/resultado?orderId=${orderId}&nu=1`)
+        return
+      }
+
+      // 2b. Pago con Wompi (simulador en dev, Wompi en producción)
       const payEndpoint = process.env.NODE_ENV === 'production'
         ? '/api/pagos/checkout'
         : '/api/pagos/simular'
@@ -119,8 +129,7 @@ export default function CheckoutPage() {
       const checkoutData = await checkoutRes.json()
       if (!checkoutRes.ok) throw new Error(checkoutData.error ?? 'Error al iniciar el pago')
 
-      // 3. Limpiar carrito y redirigir a Wompi
-      clearCart()
+      // 3. Redirigir a Wompi
       window.location.href = checkoutData.data.checkoutUrl
 
     } catch (e: unknown) {
@@ -267,6 +276,112 @@ export default function CheckoutPage() {
             )}
           </div>
 
+          {/* Paso 3: Método de pago */}
+          <div className="bg-white rounded-2xl border border-[#ede8f8] p-6">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-7 h-7 rounded-full bg-[#4a3570] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+              <h2 className="font-semibold text-[#4a3570]">Método de pago</h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              {/* Opción Wompi */}
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('WOMPI')}
+                className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${
+                  paymentMethod === 'WOMPI'
+                    ? 'border-[#4a3570] bg-[#f4f1fb]'
+                    : 'border-[#e8e0f4] bg-white hover:border-[#b89fd4]'
+                }`}
+              >
+                <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                  paymentMethod === 'WOMPI' ? 'border-[#4a3570]' : 'border-[#c4b0e0]'
+                }`}>
+                  {paymentMethod === 'WOMPI' && <span className="w-2 h-2 rounded-full bg-[#4a3570]" />}
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-[#4a3570]">Wompi</p>
+                  <p className="text-xs text-[#7c6aad] mt-0.5">Tarjeta · PSE · Nequi</p>
+                </div>
+              </button>
+
+              {/* Opción Nu QR */}
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('NU')}
+                className={`flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${
+                  paymentMethod === 'NU'
+                    ? 'border-[#820ad1] bg-[#f8f0ff]'
+                    : 'border-[#e8e0f4] bg-white hover:border-[#c084fc]'
+                }`}
+              >
+                <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                  paymentMethod === 'NU' ? 'border-[#820ad1]' : 'border-[#c4b0e0]'
+                }`}>
+                  {paymentMethod === 'NU' && <span className="w-2 h-2 rounded-full bg-[#820ad1]" />}
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-[#820ad1]">Nu (Bre-B / QR)</p>
+                  <p className="text-xs text-[#7c6aad] mt-0.5">Sin costo · Cualquier banco</p>
+                </div>
+              </button>
+            </div>
+
+            {/* Panel Nu QR */}
+            {paymentMethod === 'NU' && (
+              <div className="bg-[#f8f0ff] border border-[#e9d5ff] rounded-xl p-5">
+                <p className="text-sm font-semibold text-[#820ad1] mb-4 text-center">
+                  Escanea el QR o transfiere a la llave desde cualquier banco
+                </p>
+
+                {/* QR embebido */}
+                <div className="mb-4">
+                  <div className="relative w-full rounded-xl overflow-hidden border-2 border-[#e9d5ff] bg-white" style={{ height: '420px' }}>
+                    <iframe
+                      src="/qr-nu.pdf#toolbar=0&navpanes=0&scrollbar=0&zoom=130&view=FitH"
+                      className="absolute inset-0 w-full h-full"
+                      title="QR Nu Bre-B"
+                    />
+                  </div>
+                  <a
+                    href="/qr-nu.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 flex items-center justify-center gap-1.5 w-full py-2 rounded-lg border border-[#e9d5ff] text-xs text-[#820ad1] font-medium hover:bg-[#f3e8ff] transition-colors"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    </svg>
+                    Abrir QR en pantalla completa
+                  </a>
+                </div>
+
+                {/* Llave copiable */}
+                <div className="flex items-center gap-2 bg-white border border-[#e9d5ff] rounded-xl px-4 py-3">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-[#7c6aad] mb-0.5">Llave Nu (Bre-B)</p>
+                    <p className="font-mono font-bold text-[#820ad1] text-base">@VAA043</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText('@VAA043')
+                      setLlaveCopied(true)
+                      setTimeout(() => setLlaveCopied(false), 2000)
+                    }}
+                    className="shrink-0 px-3 py-1.5 rounded-lg bg-[#820ad1] text-white text-xs font-medium hover:bg-[#6b08ad] transition-colors"
+                  >
+                    {llaveCopied ? '¡Copiada!' : 'Copiar'}
+                  </button>
+                </div>
+
+                <div className="mt-3 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-xs text-amber-800">
+                  Realiza la transferencia por el valor exacto del pedido y haz clic en el botón para registrarlo. Te redirigiremos a WhatsApp para que compartas tu comprobante de pago y te notificaremos cuando lo confirmemos.
+                </div>
+              </div>
+            )}
+          </div>
+
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-xl">
               {error}
@@ -276,7 +391,11 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={loading || !shipping}
-            className="w-full bg-[#4a3570] text-white py-4 rounded-2xl font-semibold hover:bg-[#5a4080] active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm hover:shadow-md text-sm"
+            className={`w-full text-white py-4 rounded-2xl font-semibold active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm hover:shadow-md text-sm ${
+              paymentMethod === 'NU'
+                ? 'bg-[#820ad1] hover:bg-[#6b08ad]'
+                : 'bg-[#4a3570] hover:bg-[#5a4080]'
+            }`}
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -286,7 +405,12 @@ export default function CheckoutPage() {
                 </svg>
                 Procesando...
               </span>
-            ) : process.env.NODE_ENV === 'production' ? 'Ir a pagar con Wompi →' : 'Simular pago (dev) →'}
+            ) : paymentMethod === 'NU'
+              ? 'Ya pagué por Nu — Registrar pedido →'
+              : process.env.NODE_ENV === 'production'
+                ? 'Ir a pagar con Wompi →'
+                : 'Simular pago (dev) →'
+            }
           </button>
 
           <div className="flex items-center justify-center gap-4 text-xs text-[#b89fd4]">
@@ -297,7 +421,7 @@ export default function CheckoutPage() {
               Pago seguro
             </span>
             <span>·</span>
-            <span>Tarjeta · PSE · Nequi</span>
+            <span>Tarjeta · PSE · Nequi · Nu (Bre-B)</span>
             <span>·</span>
             <span>Datos encriptados</span>
           </div>
@@ -364,6 +488,15 @@ export default function CheckoutPage() {
                 </div>
               )}
 
+              {shippingCost === 0 && shipping && (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2.5 flex items-center gap-2 text-xs text-emerald-800 font-medium">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M20 6L9 17l-5-5"/>
+                  </svg>
+                  ¡Tu pedido califica para envío gratis!
+                </div>
+              )}
+
               {shippingCost !== null && (
                 <div className="flex justify-between text-[#7c6aad]">
                   <span>Envío</span>
@@ -381,13 +514,6 @@ export default function CheckoutPage() {
               )}
             </div>
 
-            {/* Badge descuento */}
-            <div className="mt-4 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs text-emerald-800">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-              10% de descuento en tu primera compra
-            </div>
           </div>
         </div>
       </div>

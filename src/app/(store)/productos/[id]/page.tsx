@@ -25,7 +25,7 @@ export default async function ProductoPage({
   if (!producto) notFound()
 
   const variantesData = producto.variants.map((v) => ({
-    id: v.id, size: v.size, color: v.color, price: v.price,
+    id: v.id, size: v.size, color: v.color, price: Number(v.price),
   }))
 
   const imagenes = producto.galleryItems.map((g) => g.imageUrl)
