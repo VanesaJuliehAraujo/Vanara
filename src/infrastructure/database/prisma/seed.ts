@@ -155,8 +155,7 @@ const shippingRates = [
 const appConfig = [
   { key: 'preparation_days',            value: '12'     }, // días de producción antes del envío
   { key: 'embroidery_max_chars',        value: '15'     }, // máx. caracteres del nombre
-  { key: 'first_purchase_discount_pct', value: '10'     }, // 10% descuento primera compra
-  { key: 'free_shipping_threshold',     value: '150000' }, // envío gratis sobre $150.000 COP
+  { key: 'free_shipping_threshold',     value: '280000' }, // envío gratis sobre $280.000 COP
 ]
 
 // ─── Producto de ejemplo ─────────────────────────────────────────────────────

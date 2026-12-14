@@ -7,8 +7,7 @@ import { ok, handleError } from '@/app/api/_lib/api-response'
 const CONFIG_DEFAULTS: Record<string, string> = {
   preparation_days:            '12',
   embroidery_max_chars:        '15',
-  first_purchase_discount_pct: '10',
-  free_shipping_threshold:     '150000',
+  free_shipping_threshold:     '280000',
 }
 
 const updateConfigSchema = z.record(

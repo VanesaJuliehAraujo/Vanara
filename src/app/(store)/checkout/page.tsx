@@ -24,7 +24,7 @@ export default function CheckoutPage() {
   const [shipping,       setShipping]       = useState<ShippingRate | null>(null)
   const [loading,        setLoading]        = useState(false)
   const [error,          setError]          = useState('')
-  const [freeThreshold,  setFreeThreshold]  = useState(Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 150000))
+  const [freeThreshold,  setFreeThreshold]  = useState(Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 280000))
   const [paymentMethod,  setPaymentMethod]  = useState<'WOMPI' | 'NU'>('WOMPI')
   const [llaveCopied,    setLlaveCopied]    = useState(false)
 

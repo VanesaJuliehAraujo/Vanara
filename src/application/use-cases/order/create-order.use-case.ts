@@ -95,7 +95,7 @@ export class CreateOrderUseCase {
     }
 
     // Envío gratis si supera el umbral configurado
-    const freeShippingThreshold = Number(process.env.FREE_SHIPPING_THRESHOLD ?? 150000)
+    const freeShippingThreshold = Number(process.env.FREE_SHIPPING_THRESHOLD ?? 280000)
     const shippingCost = subtotal >= freeShippingThreshold ? 0 : shippingRate.cost
 
     // ── 3. Calcular total final ───────────────────────────────────────────────

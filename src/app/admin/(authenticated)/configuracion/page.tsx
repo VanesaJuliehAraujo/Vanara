@@ -4,8 +4,7 @@ import { ConfigForm }         from './ConfigForm'
 const CONFIG_DEFAULTS: Record<string, string> = {
   preparation_days:            '12',
   embroidery_max_chars:        '15',
-  first_purchase_discount_pct: '10',
-  free_shipping_threshold:     '150000',
+  free_shipping_threshold:     '280000',
 }
 
 const CONFIG_LABELS: Record<string, { label: string; description: string; suffix: string }> = {
@@ -18,11 +17,6 @@ const CONFIG_LABELS: Record<string, { label: string; description: string; suffix
     label:       'Máx. caracteres bordado',
     description: 'Longitud máxima del nombre del bebé en el bordado',
     suffix:      'caracteres',
-  },
-  first_purchase_discount_pct: {
-    label:       'Descuento primera compra',
-    description: 'Porcentaje de descuento para clientes que compran por primera vez',
-    suffix:      '%',
   },
   free_shipping_threshold: {
     label:       'Umbral envío gratis',
