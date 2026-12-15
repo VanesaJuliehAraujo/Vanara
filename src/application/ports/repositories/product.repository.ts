@@ -42,7 +42,6 @@ export type CreateProductData = {
     size: string
     color: string
     price: number
-    stock: number
   }[]
 }
 

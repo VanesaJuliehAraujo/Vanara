@@ -19,7 +19,6 @@ export type ProductDetail = {
     size:  BabySize
     color: string
     price: number
-    stock: number
     isAvailable: boolean
   }[]
   estimatedDelivery?: {
@@ -74,8 +73,7 @@ export class GetProductDetailUseCase {
         size:        v.size,
         color:       v.color,
         price:       v.price,
-        stock:       v.stock,
-        isAvailable: v.stock > 0,
+        isAvailable: true,
       })),
       estimatedDelivery,
     }

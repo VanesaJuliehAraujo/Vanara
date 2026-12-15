@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent, useEffect } from 'react'
+import { Suspense, useState, FormEvent, useEffect } from 'react'
 import { useSearchParams }                 from 'next/navigation'
 import Link                                from 'next/link'
 
@@ -48,7 +48,7 @@ function formatCOP(n: number) {
   return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n)
 }
 
-export default function SeguimientoPage() {
+function SeguimientoContent() {
   const searchParams = useSearchParams()
 
   const [form, setForm] = useState({
@@ -291,5 +291,13 @@ export default function SeguimientoPage() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function SeguimientoPage() {
+  return (
+    <Suspense fallback={null}>
+      <SeguimientoContent />
+    </Suspense>
   )
 }

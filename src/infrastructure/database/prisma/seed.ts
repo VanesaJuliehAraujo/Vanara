@@ -168,14 +168,10 @@ const sampleProduct = {
   category:    'TOALLA' as const,
   isVisible:   true,
   variants: [
-    { size: 'CUNA'   as const, color: 'Blanco',    price: 85000, stock: 10 },
-    { size: 'CUNA'   as const, color: 'Crema',     price: 85000, stock: 8  },
-    { size: 'CUNA'   as const, color: 'Rosado',    price: 85000, stock: 6  },
-    { size: 'CUNA'   as const, color: 'Azul cielo',price: 85000, stock: 6  },
-    { size: 'CAMITA' as const, color: 'Blanco',    price: 95000, stock: 8  },
-    { size: 'CAMITA' as const, color: 'Crema',     price: 95000, stock: 6  },
-    { size: 'CAMITA' as const, color: 'Rosado',    price: 95000, stock: 4  },
-    { size: 'CAMITA' as const, color: 'Azul cielo',price: 95000, stock: 4  },
+    { size: 'SESGO' as const, color: 'Blanco',     price: 85000 },
+    { size: 'SESGO' as const, color: 'Crema',      price: 85000 },
+    { size: 'SESGO' as const, color: 'Rosado',     price: 85000 },
+    { size: 'SESGO' as const, color: 'Azul cielo', price: 85000 },
   ],
 }
 
