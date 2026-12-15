@@ -28,6 +28,18 @@ export async function POST(request: NextRequest) {
       throw new Error('El tipo de bordado es obligatorio')
     }
 
+    // Validar tipo de archivo (solo imágenes)
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      throw new Error('Solo se permiten imágenes JPG, PNG o WebP')
+    }
+
+    // Validar tamaño (máx. 5 MB)
+    const MAX_SIZE = 5 * 1024 * 1024
+    if (file.size > MAX_SIZE) {
+      throw new Error('La imagen no puede superar 5 MB')
+    }
+
     // Generar un nombre de archivo único a partir del timestamp
     const filename    = `gallery_${Date.now()}`
     const arrayBuffer = await file.arrayBuffer()

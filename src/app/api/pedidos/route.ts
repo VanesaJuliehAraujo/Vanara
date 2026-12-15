@@ -6,26 +6,26 @@ import { createOrderUseCase }   from '../_lib/container'
 
 // Validación del body completo del pedido
 const createOrderSchema = z.object({
-  customerName:     z.string().min(2,  'El nombre debe tener al menos 2 caracteres'),
-  customerEmail:    z.string().email('El correo no es válido'),
-  customerPhone:    z.string().min(7,  'El teléfono no es válido'),
-  customerIdNumber: z.string().min(5,  'La cédula no es válida'),
+  customerName:     z.string().min(2).max(100),
+  customerEmail:    z.string().email('El correo no es válido').max(254),
+  customerPhone:    z.string().min(7).max(15),
+  customerIdNumber: z.string().min(5).max(20),
 
-  department: z.string().min(1, 'El departamento es obligatorio'),
-  city:       z.string().min(1, 'La ciudad es obligatoria'),
-  address:    z.string().min(5, 'La dirección debe tener al menos 5 caracteres'),
+  department: z.string().min(1).max(100),
+  city:       z.string().min(1).max(100),
+  address:    z.string().min(5).max(300),
 
   items: z.array(
     z.object({
       productId:      z.string().cuid('ID de producto inválido'),
       variantId:      z.string().cuid('ID de variante inválido'),
-      quantity:       z.number().int().positive('La cantidad debe ser mayor a 0'),
+      quantity:       z.number().int().min(1).max(20),
       embroideryType: z.nativeEnum(EmbroideryType),
-      embroideryText:  z.string().max(15, 'El texto del bordado no puede superar 15 caracteres').optional(),
-      embroideryColor: z.string().optional(),
+      embroideryText:  z.string().max(15).optional(),
+      embroideryColor: z.string().max(50).optional(),
       designId:        z.string().cuid().optional(),
     })
-  ).min(1, 'El pedido debe tener al menos un producto'),
+  ).min(1).max(10),
 })
 
 export async function POST(request: NextRequest) {
