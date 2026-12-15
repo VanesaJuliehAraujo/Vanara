@@ -3,6 +3,9 @@ import Image            from 'next/image'
 import Link             from 'next/link'
 import { EmbroideryType } from '@prisma/client'
 
+// Lee de la base de datos en cada request (no se puede prerenderizar en build)
+export const dynamic = 'force-dynamic'
+
 const EMBROIDERY_LABELS: Record<EmbroideryType, string> = {
   SOLO_DIBUJO: 'Solo dibujo',
   SOLO_NOMBRE: 'Solo nombre',

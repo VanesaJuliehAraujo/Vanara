@@ -28,13 +28,12 @@ export type ProductSummary = {
   material: string
   minPrice: number      // precio más bajo entre todas las variantes
   maxPrice: number      // precio más alto entre todas las variantes
-  isAvailable: boolean  // true si al menos una variante tiene stock > 0
+  isAvailable: boolean  // productos hechos por pedido: disponible si tiene variantes
   variants: {
     id: string
     size: string
     color: string
     price: number
-    stock: number
   }[]
 }
 
@@ -72,13 +71,12 @@ export class GetProductsUseCase {
       material:    product.material,
       minPrice:    Math.min(...prices),
       maxPrice:    Math.max(...prices),
-      isAvailable: product.variants.some((v) => v.stock > 0),
+      isAvailable: product.variants.length > 0,
       variants:    product.variants.map((v) => ({
         id:    v.id,
         size:  v.size,
         color: v.color,
         price: v.price,
-        stock: v.stock,
       })),
     }
   }

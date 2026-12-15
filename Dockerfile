@@ -8,6 +8,7 @@ RUN npm ci --only=production
 # ─── Stage 2: Builder ────────────────────────────────────────────────────────
 FROM node:20-slim AS builder
 WORKDIR /app
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 
 COPY package*.json ./
 RUN npm ci
@@ -24,6 +25,7 @@ RUN npm run build
 # ─── Stage 3: Runner ─────────────────────────────────────────────────────────
 FROM node:20-slim AS runner
 WORKDIR /app
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production
 
@@ -44,6 +46,12 @@ COPY --from=builder /app/src/infrastructure/database/prisma ./prisma
 # Entrypoint: corre migraciones y luego arranca el servidor
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh
+
+# El output standalone no trae node_modules/.bin: wrapper para el CLI de prisma
+# apuntando al schema copiado en ./prisma
+RUN mkdir -p node_modules/.bin && \
+    printf '#!/bin/sh\nexec node /app/node_modules/prisma/build/index.js "$@" --schema=/app/prisma/schema.prisma\n' > node_modules/.bin/prisma && \
+    chmod +x node_modules/.bin/prisma
 
 USER nextjs
 

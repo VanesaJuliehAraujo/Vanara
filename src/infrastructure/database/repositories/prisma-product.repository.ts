@@ -86,7 +86,6 @@ export class PrismaProductRepository implements IProductRepository {
             size:  v.size as any,
             color: v.color,
             price: v.price,
-            stock: v.stock,
           })),
         },
       },

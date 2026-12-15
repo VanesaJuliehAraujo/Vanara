@@ -2,6 +2,9 @@ import Link        from 'next/link'
 import { prisma }  from '@/infrastructure/database/prisma-client'
 import { Category, Audience } from '@prisma/client'
 
+// Lee de la base de datos en cada request (no se puede prerenderizar en build)
+export const dynamic = 'force-dynamic'
+
 const CATEGORY_META: Record<Category, { label: string; plural: string; desc: string; svg: React.ReactNode }> = {
   TOALLA: {
     label:  'Toalla',
