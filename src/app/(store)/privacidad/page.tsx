@@ -40,7 +40,7 @@ export default function PrivacidadPage() {
             <li>Coordinar el envío y entrega de los productos.</li>
             <li>Enviar notificaciones relacionadas con el pedido (confirmación, estado, guía de envío).</li>
             <li>Atender solicitudes de soporte o reclamaciones.</li>
-            <li>Aplicar descuentos de primera compra.</li>
+
           </ul>
         </section>
 
