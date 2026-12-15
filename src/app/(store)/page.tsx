@@ -12,10 +12,16 @@ const CATEGORY_META: Record<Category, { label: string; plural: string; desc: str
     desc:   'Suaves y absorbentes, bordadas a mano',
     svg: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="4" y="7" width="24" height="18" rx="4" fill="#c4b0e0"/>
-        <rect x="8" y="11" width="16" height="1.5" rx="0.75" fill="#4a3570"/>
-        <rect x="8" y="15" width="12" height="1.5" rx="0.75" fill="#4a3570"/>
-        <rect x="8" y="19" width="14" height="1.5" rx="0.75" fill="#4a3570"/>
+        {/* toalla con bordado floral al centro */}
+        <rect x="6" y="4" width="20" height="24" rx="3" fill="#c4b0e0"/>
+        <rect x="6" y="4" width="20" height="4.5" rx="2" fill="#b89fd4"/>
+        <rect x="6" y="23.5" width="20" height="4.5" rx="2" fill="#b89fd4"/>
+        {/* flor bordada */}
+        <circle cx="16" cy="15" r="2.5" fill="#7c6aad" opacity="0.7"/>
+        <circle cx="16" cy="10" r="1.5" fill="#7c6aad" opacity="0.35"/>
+        <circle cx="16" cy="20" r="1.5" fill="#7c6aad" opacity="0.35"/>
+        <circle cx="11" cy="15" r="1.5" fill="#7c6aad" opacity="0.35"/>
+        <circle cx="21" cy="15" r="1.5" fill="#7c6aad" opacity="0.35"/>
       </svg>
     ),
   },
@@ -25,8 +31,12 @@ const CATEGORY_META: Record<Category, { label: string; plural: string; desc: str
     desc:   'Para que tu bebé duerma tranquilo',
     svg: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="2" y="9" width="28" height="14" rx="7" fill="#c4b0e0"/>
-        <ellipse cx="16" cy="16" rx="7" ry="4" fill="#4a3570" opacity="0.4"/>
+        {/* 3 toallas verticales de distintas alturas */}
+        <rect x="2"  y="10" width="8" height="17" rx="2.5" fill="#ddd5f0"/>
+        <rect x="12" y="6"  width="8" height="21" rx="2.5" fill="#c4b0e0"/>
+        <rect x="22" y="10" width="8" height="17" rx="2.5" fill="#b89fd4"/>
+        <rect x="12" y="9"  width="8" height="2"  rx="1"   fill="#7c6aad" opacity="0.4"/>
+        <rect x="12" y="23" width="8" height="2"  rx="1"   fill="#7c6aad" opacity="0.4"/>
       </svg>
     ),
   },
@@ -36,8 +46,14 @@ const CATEGORY_META: Record<Category, { label: string; plural: string; desc: str
     desc:   '',
     svg: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="3" y="4" width="26" height="24" rx="3" fill="#c4b0e0"/>
-        <path d="M7 11h18M7 16h13M7 21h15" stroke="#4a3570" strokeWidth="1.5" strokeLinecap="round"/>
+        {/* capas de sábanas escalonadas */}
+        <rect x="9"  y="5"  width="20" height="20" rx="3" fill="#ede8f8"/>
+        <rect x="5"  y="9"  width="20" height="17" rx="3" fill="#ddd5f0"/>
+        <rect x="2"  y="13" width="20" height="14" rx="3" fill="#c4b0e0"/>
+        {/* doblez */}
+        <path d="M2 17 Q12 15 22 17" fill="#b89fd4"/>
+        {/* estrella bordado */}
+        <circle cx="11" cy="22" r="1.5" fill="#7c6aad" opacity="0.5"/>
       </svg>
     ),
   },

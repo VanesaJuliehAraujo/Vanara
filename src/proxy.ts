@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { unsealData }                from 'iron-session'
-import { AdminSession, sessionOptions } from '@/lib/auth/session'
+import { AdminSession, sessionOptions } from '@/lib/auth/session-options'
 
 async function getSessionFromRequest(request: NextRequest): Promise<AdminSession | null> {
   try {
@@ -37,6 +37,9 @@ export async function proxy(request: NextRequest) {
   const isLoggedIn = session?.isLoggedIn === true
 
   if (!isLoggedIn && !isLoginPage) {
+    if (isAdminApiRoute) {
+      return NextResponse.json({ success: false, error: 'No autorizado' }, { status: 401 })
+    }
     const loginUrl = new URL('/admin/login', request.url)
     loginUrl.searchParams.set('from', pathname)
     return NextResponse.redirect(loginUrl)
